@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toms Madžulis</title>
+<meta name="claude:search" content="A personal CV website for a telematics partner sales manager. Visitors scroll through a career drawn as a GPS route, tap waypoints for role details, switch between examples of AI use at work and filter skills. Clean white and cobalt layout with bold black headings, like an interactive résumé or portfolio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, a bit dry. A sales guy who does the work.
+   IDEA: a telematics map. The career is a tracked vehicle route with waypoints.
+   PICTURE: a big route line drawing itself across a map grid, ending at a live "now" pin.
+   COLOUR and TYPE: white, ink #121418, cobalt #2b4dff, pale cobalt tint. Archivo Black + Inter.
+   LAYOUT: hero with route picture, dark stat strip, then route timeline, AI tabs, skills, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1015);--ink:light-dark(#121418,#eef0f5);--mute:light-dark(#5b606b,#9aa0ad);--acc:light-dark(#2b4dff,#6f88ff);--tint:light-dark(#eef1ff,#171c33);--line:light-dark(#dfe2e9,#262a35);--card:light-dark(#fff,#141720)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:20px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Archivo Black";margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--acc)}
+@media(max-width:600px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><b>TM</b><span class="links" style="display:flex;gap:20px"><a href="#route">Route</a><a href="#ai">AI</a><a href="#podcast">Podcast</a><a href="#skills">Skills</a></span><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,8vw,96px);line-height:.98}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:30ch;margin:18px 0 22px}
+.lede strong{color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--tint);color:var(--acc);font-weight:600;border-radius:99px;padding:8px 16px;font-size:15px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}80%,100%{box-shadow:0 0 0 12px transparent}}
+.map{position:relative;aspect-ratio:1.15;border-radius:24px;background:var(--tint);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.me{position:absolute;right:7%;top:9%;width:30%;aspect-ratio:1;border-radius:50%;background:url(data:image/jpeg;base64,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) center/cover;border:6px solid var(--bg);box-shadow:0 14px 30px -12px #0005}
+.trk{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Toms<br>Madžulis</h1>
+    <p class="lede"><strong>Telematics partner sales.</strong> 7 years of finding where the money actually is, then helping partners go get it.</p>
+    <span class="status"><i></i>On paternity leave. Back soon.</span>
+  </div>
+  <div class="map" aria-label="Career drawn as a vehicle route on a map">
+    <svg viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice">
+      <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
+      <rect width="460" height="400" fill="url(#g)" style="color:var(--ink)"/>
+      <path d="M-20 300 C80 260 120 340 200 300 S320 180 420 210" fill="none" stroke="var(--line)" stroke-width="26" stroke-linecap="round"/>
+      <path d="M30 120 C120 140 160 60 260 90" fill="none" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/>
+      <path class="trk" d="M40 350 C90 320 110 280 150 290 S220 330 250 270 S300 160 360 150 S380 250 300 230" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1400"/>
+      <circle cx="40" cy="350" r="9" fill="var(--bg)" stroke="var(--acc)" stroke-width="4"/>
+      <circle cx="250" cy="270" r="9" fill="var(--bg)" stroke="var(--acc)" stroke-width="4"/>
+      <g transform="translate(300 230)"><circle r="22" fill="var(--acc)" opacity=".18"/><circle r="11" fill="var(--acc)"/></g>
+      <g font-family="Inter" font-size="13" font-weight="600" fill="var(--ink)">
+        <text x="56" y="378">2019 · Account Manager</text>
+        <text x="236" y="258" text-anchor="end">2021 · Export Sales</text>
+        <text x="300" y="268" text-anchor="middle">Now</text>
+      </g>
+    </svg>
+    <div class="me" role="img" aria-label="Photo of Toms"></div>
+  </div>
+</div></header>
+
+<style>
+.stats{background:#121418;color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.stat{padding:28px 22px;border-left:1px solid #2c3038}.stat:first-child{border-left:0}
+.stat b{display:block;font:400 clamp(30px,4vw,46px)/1 "Archivo Black";margin-bottom:10px;white-space:nowrap}
+.stat:first-child b{color:#8fa2ff}
+.stat span{color:#c4c8d2;font-size:15px}
+@media(max-width:820px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid #2c3038}}
+</style>
+<section class="stats band" style="padding-block:20px"><div class="wrap">
+  <div class="stat"><b data-n="100" data-p="~" data-s="k €">~100k €</b><span>a month from a partner portfolio built in under 2 years</span></div>
+  <div class="stat"><b data-n="80" data-p="~" data-s="%">~80%</b><span>of it is recurring revenue</span></div>
+  <div class="stat"><b>35-50%</b><span>portfolio growth, year on year</span></div>
+  <div class="stat"><b data-n="10" data-s="+">10+</b><span>countries where my partners now run their business</span></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,4vw,64px)}
+.about p{margin:0 0 14px;font-size:17px;max-width:62ch}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap about">
+  <h2>Basically, I sell telematics and then stay for the hard part.</h2>
+  <div>
+    <p>Started with small fleets, one by one. Now I work with white label partners around the world who run their own telematics business on our platform.</p>
+    <p>The job is finding where the money actually is in a partner's business, agreeing a deal that works for both sides, and staying close when things get stuck. Sales, marketing, pricing, support. Whatever is on fire that month.</p>
+    <p>I use AI every day for real work. Market research, outreach, videos, brandbooks, dashboards. It saves me hours a week, and some of the tools I built are now used by partners too.</p>
+    <p>On the side I run a sales podcast and speak at sales conferences.</p>
+  </div>
+</div></section>
+
+<style>
+#route{background:var(--tint)}
+.tl{display:grid;grid-template-columns:260px 1fr;gap:clamp(20px,4vw,48px)}
+.stops{display:flex;flex-direction:column;gap:0;position:relative;padding-left:26px}
+.stops::before{content:"";position:absolute;left:9px;top:18px;bottom:18px;border-left:2px dashed var(--acc)}
+.stop{position:relative;text-align:left;background:none;border:0;color:var(--ink);padding:14px 12px;border-radius:12px;min-height:44px}
+.stop::before{content:"";position:absolute;left:-24px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.stop[aria-selected=true]{background:var(--card);box-shadow:0 8px 24px -16px #0006}
+.stop[aria-selected=true]::before{background:var(--acc)}
+.stop b{display:block;font-size:17px}.stop small{color:var(--mute);font-size:14px}
+.panel{background:var(--card);border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 20px 50px -30px #0005}
+.panel h3{font-size:clamp(22px,2.6vw,30px)}
+.panel .meta{color:var(--mute);margin:6px 0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--tint);color:var(--acc);font-weight:600;border-radius:99px;padding:3px 12px;font-size:14px}
+.panel ul{margin:0;padding-left:20px}.panel li{margin-bottom:8px}.panel li::marker{color:var(--acc)}
+@media(max-width:720px){.tl{grid-template-columns:1fr}}
+</style>
+<section id="route" class="band"><div class="wrap">
+  <h2>The route so far</h2>
+  <div class="tl">
+    <div class="stops" role="tablist" id="stops"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</div></section>
+
+<style>
+.ai-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.ai-head p{color:var(--mute);max-width:46ch;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 18px;min-height:44px;font-weight:500}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ai-card{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,40px)}
+.ai-card h3{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+.ai-card ul{margin:0;padding-left:20px}.ai-card li{margin-bottom:8px}.ai-card li::marker{color:var(--acc)}
+.big{font:400 clamp(60px,9vw,110px)/1 "Archivo Black";color:var(--acc);opacity:.9}
+@media(max-width:720px){.ai-card{grid-template-columns:1fr}}
+</style>
+<section id="ai" class="band"><div class="wrap">
+  <div class="ai-head"><h2 style="margin:0">How I actually use AI</h2><p>Claude and ChatGPT, daily. The trick is checking the output and making it sound like a person wrote it.</p></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="ai-card" id="aicard"></div>
+</div></section>
+
+<style>
+.podg{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,4vw,56px);align-items:start}
+.podg p{color:var(--mute);font-size:17px;max-width:52ch}
+.pname{font:400 clamp(26px,3.4vw,38px)/1.05 "Archivo Black";margin:0 0 6px;color:var(--acc)}
+.yt{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 18px;min-height:44px;margin-top:8px}
+.pst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pst div{background:#121418;color:#fff;border-radius:18px;padding:22px}
+.pst div:first-child{background:var(--acc)}
+.pst b{display:block;font:400 clamp(24px,4vw,44px)/1 "Archivo Black";margin-bottom:8px;overflow-wrap:anywhere}
+@media(max-width:600px){.pst div{padding:16px}}
+.pst span{color:#cfd3dc;font-size:15px}.pst div:first-child span{color:#e6eaff}
+.spk{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:820px){.podg{grid-template-columns:1fr}}
+</style>
+<section id="podcast" class="band"><div class="wrap podg">
+  <div>
+    <h2>Podcast and stage</h2>
+    <div class="pname">Pārdevēja Dienasgrāmata</div>
+    <p>A Salesperson's Diary. My own podcast about sales, in Latvian.</p>
+    <a class="yt" href="https://www.youtube.com/@pardevejadienasgramata">Watch on YouTube</a>
+    <div class="spk"><span class="pill">Speaker</span><span>Pārdošanas Konference 2024 and 2025</span></div>
+  </div>
+  <div class="pst">
+    <div><b>20+</b><span>episodes recorded</span></div>
+    <div><b>30k+</b><span>views across Spotify, YouTube and Apple Podcasts</span></div>
+    <div><b>1M+</b><span>views on short clips across TikTok, Instagram and Facebook</span></div>
+    <div><b>Sponsor</b><span>Draugiem Group signed on as the podcast's sponsor</span></div>
+  </div>
+</div></section>
+
+<style>
+#skills{background:var(--tint)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:15px;transition:opacity .25s,transform .25s}
+.chip.ai{border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc);font-weight:600}
+.chip.off{opacity:.18;transform:scale(.96)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
+.edu div{background:var(--card);border-radius:16px;padding:18px 20px}.edu b{display:block}.edu span{color:var(--mute);font-size:15px}
+</style>
+<section id="skills" class="band"><div class="wrap">
+  <h2>Skills and tools</h2>
+  <div class="filters" role="group" id="filters"></div>
+  <div class="chips" id="chips"></div>
+  <div class="edu">
+    <div><b>Economics, undergraduate</b><span>University of Latvia · 2018</span></div>
+    <div><b>Exact Sciences</b><span>Grammar School of Nordic Languages · 2016</span></div>
+    <div><b>Languages</b><span>Latvian, English and Russian, all fluent</span></div>
+    <div><b>Markets</b><span>Partners in 10+ countries across North America, Europe, Middle East, Asia</span></div>
+  </div>
+</div></section>
+
+<style>
+#contact{background:#121418;color:#fff}
+#contact h2{font-size:clamp(34px,5vw,60px)}
+#contact p{color:#c4c8d2;max-width:52ch}
+.ct{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.ct div{display:flex;align-items:center;gap:12px;background:#1d2027;border-radius:14px;padding:10px 10px 10px 18px}
+.ct a{color:#fff;font-weight:600;text-decoration:none}
+.ct button{background:#2b4dff;color:#fff;border:0;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
+footer{color:#7d828e;font-size:14px;margin-top:48px}
+</style>
+<section id="contact" class="band"><div class="wrap">
+  <h2>Ready for the next challenge.</h2>
+  <p>New markets, a partner network to build, a sales team that needs a push. If it's hard and worth doing, I'm interested. On paternity leave for now, so replies might take a bit longer. They will come though.</p>
+  <div class="ct">
+    <div><a href="mailto:madzulis.toms@gmail.com">madzulis.toms@gmail.com</a><button data-c="madzulis.toms@gmail.com">Copy</button></div>
+    <div><a href="tel:+37129999640">+371 29999640</a><button data-c="+37129999640">Copy</button></div>
+    <div><a href="https://www.linkedin.com/in/tomsmadzulis">linkedin.com/in/tomsmadzulis</a><button data-c="https://www.linkedin.com/in/tomsmadzulis">Copy</button></div>
+  </div>
+  <footer>Riga, Latvia</footer>
+</div></section>
+
+<script>{
+const jobs=[
+ {t:"Export Sales Manager",c:'AS "Mapon"',d:"Feb 2021 – now",now:1,b:[
+  "Built a white label partner portfolio from zero to around <b>100k EUR a month in under 2 years</b>, roughly 80% of it recurring, and still growing 35-50% year on year.",
+  "Signed a partnership with a large German manufacturing group after a 2.5-year sales cycle. Expected to reach <b>150-200k EUR by year 4</b>, 99% of it recurring.",
+  "Average deal size 25-50k EUR.",
+  "Prospecting and cold calling partners across North America, Europe, the Middle East and Asia. Partners now in 10+ countries.",
+  "Working with hardware makers (Teltonika, Queclink, Ruptela, Digital Matters) to find new partners and deals.",
+  "Negotiating terms and pricing, and weighing the risk on each partner before signing.",
+  "Onboarding partners: moving their existing units onto our platform, or helping them start from scratch.",
+  "Setting targets with partners, then getting stuck in when marketing, sales, finance or support slows them down."]},
+ {t:"Account Manager",c:'AS "Mapon"',d:"May 2019 – Feb 2021",b:[
+  "Up to 250 small and mid-sized customers at peak, in transport, construction, rental and more.",
+  "Prospecting, cold calling, in-person and online meetings, negotiating and closing.",
+  "Onboarding customers and following up so they actually use the platform after the first invoice.",
+  "Handling the bigger support escalations."]}];
+const ai=[
+ {k:"Research",n:"Ideas",h:"Market research and hard decisions",b:["Researching new countries and niches before going after partners there.","Using AI as a sparring partner on tough calls.","Breaking problems down to first principles before deciding."]},
+ {k:"Sales calls",n:"Calls",h:"Call prep and review",b:["Cold call scripts and objection handling for a specific prospect.","Reviewing recorded calls to see where the conversation went sideways.","Rewriting the pitch for the next one."]},
+ {k:"Content",n:"Video",h:"Marketing content",b:["Product videos with AI voiceover.","Platform visuals and one-pagers.","Fleet photo clean-up, number plates removed.","SEO plans and publish-ready blog posts."]},
+ {k:"My voice",n:"Me",h:"Writing that sounds like me",b:["Built a profile of how I write and think.","AI drafts come out in my voice, not robot voice.","Outreach, posts and emails I can send without rewriting."]},
+ {k:"Brandbook",n:"Brand",h:"Reusable brandbook",b:["Built a fully reusable brandbook system for different brands, based on research done with AI.","One flexible brand document that now makes ad copy and marketing materials.","Keeps one voice and one look across every digital channel."]},
+ {k:"Now building",n:"WIP",h:"Financial health snapshot",b:["A dashboard for my brother's construction company.","Pulls data from their different systems into one place.","So they can see how the business is actually doing without digging through every system separately."]},
+ {k:"Documents",n:"Docs",h:"Partner documents",b:["Partner profiles and planning docs.","Drafted with AI from my notes, checked and finished by me."]}];
+const sk={Sales:["High-stakes negotiation","Partner & channel sales","Cold calling","Prospecting & profiling","Market research","Account management","Partner onboarding & migrations","Sales forecasting","Yearly revenue & KPI planning","SPIN & Challenger","Presenting & public speaking","Problem solving under pressure"],
+ AI:["Prompt writing","Custom AI skills & agents","AI prospecting & lead enrichment","AI-assisted CRM data","AI content: copy, images, video","Voice profiles for AI writing","AI call prep & review","AI brandbooks & brand systems","Checking AI output"],
+ Tools:["Claude","ChatGPT","HubSpot","Pipedrive","Hunter.io","Slack","Google Workspace","MS Office","Jira","Miro"]};
+const $=id=>document.getElementById(id);
+
+const showJob=i=>{
+ [...$('stops').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ const j=jobs[i];
+ $('panel').innerHTML=`<h3>${j.t}</h3><div class="meta">${j.c} · ${j.d} · Riga, Latvia ${j.now?'<span class="pill">on paternity leave</span>':''}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+};
+$('stops').innerHTML=jobs.map((j,i)=>`<button class="stop" role="tab" data-i="${i}"><b>${j.t}</b><small>${j.d}</small></button>`).join('');
+$('stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)showJob(+b.dataset.i)});
+showJob(0);
+
+const showAi=i=>{
+ [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ const a=ai[i];
+ $('aicard').innerHTML=`<div><div class="big">${a.n}</div></div><div><h3>${a.h}</h3><ul>${a.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+};
+$('tabs').innerHTML=ai.map((a,i)=>`<button class="tab" role="tab" data-i="${i}">${a.k}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showAi(+b.dataset.i)});
+showAi(0);
+
+const cats=["All",...Object.keys(sk)];
+$('filters').innerHTML=cats.map((c,i)=>`<button class="tab" data-c="${c}" aria-pressed="${i===0}" aria-selected="${i===0}">${c}</button>`).join('');
+$('chips').innerHTML=Object.entries(sk).map(([c,l])=>l.map(s=>`<span class="chip${c==='AI'?' ai':''}" data-c="${c}">${s}</span>`).join('')).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const c=b.dataset.c;
+ [...$('filters').children].forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('.chip').forEach(ch=>ch.classList.toggle('off',c!=='All'&&ch.dataset.c!==c));});
+
+document.querySelectorAll('[data-c]').forEach(b=>{if(b.tagName!=='BUTTON'||!b.closest('.ct'))return;
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(e){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1600)})});
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+ if(still)return;const el=en.target,n=+el.dataset.n,p=el.dataset.p||'',s=el.dataset.s||'',t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
+}</script>
+</body></html>
